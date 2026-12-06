@@ -1,6 +1,8 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 func add(nums ...int) int {
 	total := 0
@@ -25,19 +27,30 @@ func seq() func() int {
 	}
 }
 
+func rec(a int) {
+
+	fmt.Println(a)
+	if a != 0 {
+		rec(a - 1)
+	}
+
+}
+
 func main() {
 
-	l := []int{1, 2, 3, 4, 5}
+	// l := []int{1, 2, 3, 4, 5}
 
-	val := add(l...)
-	fmt.Println(val)
+	// val := add(l...)
+	// fmt.Println(val)
 
-	// q, r := div(12, 5)
+	// // q, r := div(12, 5)
 
-	// closure
-	next := seq()
-	fmt.Println(next())
-	fmt.Println(next())
-	fmt.Println(next())
+	// // closure
+	// next := seq()
+	// fmt.Println(next())
+	// fmt.Println(next())
+	// fmt.Println(next())
+
+	rec(10)
 
 }
