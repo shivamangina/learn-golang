@@ -7,11 +7,18 @@ type user struct {
 	age  int32
 }
 
+type rect struct {
+	height int32
+	length int32
+}
+
+func (r *rect) area() int {
+	return int(r.height) * int(r.length)
+}
+
 func newPerson(name string) *user {
 	person := user{name, 25}
-
 	return &person
-
 }
 
 func main() {
@@ -28,5 +35,10 @@ func main() {
 	fmt.Println(k)
 
 	fmt.Println(user{name: "Fred"})
+
+	rectangle := rect{height: 10, length: 20}
+
+	area := rectangle.area()
+	fmt.Println(area)
 
 }
