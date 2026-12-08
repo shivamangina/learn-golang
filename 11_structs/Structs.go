@@ -2,9 +2,15 @@ package main
 
 import "fmt"
 
+type occupation struct {
+	location string
+	job      string
+}
+
 type user struct {
 	name string
 	age  int32
+	occupation
 }
 
 type rect struct {
@@ -17,7 +23,11 @@ func (r *rect) area() int {
 }
 
 func newPerson(name string) *user {
-	person := user{name, 25}
+	person := user{
+		name:       name,
+		age:        25,
+		occupation: occupation{location: "bangalore", job: "software engineer"},
+	}
 	return &person
 }
 
@@ -31,7 +41,7 @@ func main() {
 
 	t.name = "book"
 
-	fmt.Println(s)
+	fmt.Println(s.occupation.location)
 	fmt.Println(k)
 
 	fmt.Println(user{name: "Fred"})
