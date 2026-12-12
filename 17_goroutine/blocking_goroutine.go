@@ -9,6 +9,7 @@ package main
 
 import (
 	"fmt"
+	"time"
 )
 
 func ping(pings chan<- string, msg string) {
@@ -34,11 +35,35 @@ func main() {
 
 	// <-done
 
-	pings := make(chan string, 1)
-	pongs := make(chan string, 1)
+	// pings := make(chan string, 1)
+	// pongs := make(chan string, 1)
 
-	ping(pings, "passed message")
-	pong(pings, pongs)
-	fmt.Println(<-pongs)
+	// ping(pings, "passed message")
+	// pong(pings, pongs)
+	// fmt.Println(<-pongs)
+
+	c1 := make(chan string)
+	c2 := make(chan string)
+
+	go func() {
+		time.Sleep(1 * time.Second)
+		c1 <- "one"
+	}()
+	go func() {
+		time.Sleep(2 * time.Second)
+		c2 <- "two"
+	}()
+
+	for range 2 {
+
+		select {
+		case msg := <-c1:
+			fmt.Println(msg)
+		case msg := <-c2:
+			fmt.Println(msg)
+
+		}
+
+	}
 
 }
