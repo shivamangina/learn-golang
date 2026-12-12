@@ -32,7 +32,7 @@ func main() {
 	time.Sleep(time.Second)
 	fmt.Println("done")
 
-	messages := make(chan string)
+	messages := make(chan string, 2)
 
 	go func() {
 		messages <- "ping"
