@@ -50,7 +50,7 @@ func main() {
 		c1 <- "one"
 	}()
 	go func() {
-		time.Sleep(2 * time.Second)
+		time.Sleep(4 * time.Second)
 		c2 <- "two"
 	}()
 
@@ -61,9 +61,15 @@ func main() {
 			fmt.Println(msg)
 		case msg := <-c2:
 			fmt.Println(msg)
+		case <-time.After(3 * time.Second):
+			fmt.Println("timeout 2")
+		default:
+			fmt.Println("No activity")
 
 		}
 
 	}
+
+	fmt.Println("Last line")
 
 }
