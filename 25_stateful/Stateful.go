@@ -1,30 +1,52 @@
-package mutex
+package main
 
 import (
 	"fmt"
 	"sync"
 )
 
-type Container struct {
-	mu       sync.Mutex
-	counters map[string]int
+type incOp struct {
+	name string
+	done chan struct{}
 }
 
-func (c *Container) inc(name string) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.counters[name]++
-
+type readOp struct {
+	resp chan map[string]int
 }
 
 func main() {
-	c := Container{counters: map[string]int{"a": 0, "b": 0}}
+	incs := make(chan incOp)
+	reads := make(chan readOp)
 
 	var wg sync.WaitGroup
 
+	go func() {
+		counters := map[string]int{"a": 0, "b": 0}
+
+		for {
+			select {
+			case op := <-incs:
+				counters[op.name]++
+				close(op.done)
+
+			case op := <-reads:
+				snapshot := make(map[string]int, len(counters))
+				for k, v := range counters {
+					snapshot[k] = v
+				}
+
+				op.resp <- snapshot
+			}
+		}
+
+	}()
+
 	doIncrement := func(name string, n int) {
+
 		for range n {
-			c.inc(name)
+			op := incOp{name: name, done: make(chan struct{})}
+			incs <- op
+			<-op.done
 		}
 	}
 
@@ -37,6 +59,9 @@ func main() {
 	})
 
 	wg.Wait()
-	fmt.Println(c.counters)
+
+	read := readOp{resp: make(chan map[string]int)}
+	reads <- read
+	fmt.Println(<-read.resp)
 
 }
